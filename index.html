@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>RewardZinga | OkWow & CashApp Rewards – Instant Bonus</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f9fe;
+      color: #0a1c2a;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header */
+    .top-bar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2edf2;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+      background: rgba(255,255,255,0.92);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+
+    .nav-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      background: linear-gradient(145deg, #00c951, #009e3a);
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 22px;
+      color: white;
+      box-shadow: 0 8px 14px -6px rgba(0,185,65,0.3);
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.55rem;
+      background: linear-gradient(135deg, #0f2b1c, #00a13a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .badge-date {
+      background: #e9f6ef;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0f7b3a;
+    }
+
+    /* hero */
+    .hero {
+      padding: 48px 0 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #04200f, #009f44);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: #2c4b3e;
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 4 cta cards grid */
+    .rewards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+      margin: 50px 0 40px;
+    }
+
+    .reward-card {
+      background: #ffffff;
+      border-radius: 48px;
+      padding: 28px 24px;
+      width: 270px;
+      text-align: center;
+      transition: all 0.25s ease;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+      border: 1px solid rgba(0, 185, 65, 0.25);
+      cursor: pointer;
+    }
+
+    .reward-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 40px -14px rgba(0, 160, 60, 0.3);
+      border-color: #00d54b;
+    }
+
+    .reward-amount {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(125deg, #1f6e3f, #00b341);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 12px;
+    }
+
+    .reward-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      background: #f2faf5;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 60px;
+    }
+
+    .flash {
+      font-size: 0.7rem;
+      background: #eaffef;
+      padding: 4px 10px;
+      border-radius: 40px;
+      color: #008f32;
+      display: inline-block;
+      margin-top: 8px;
+    }
+
+    .btn-claim {
+      background: #000000;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      width: 100%;
+      margin-top: 22px;
+      transition: 0.2s;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-claim:hover {
+      background: #2b2f2c;
+      transform: scale(0.97);
+    }
+
+    /* info panel */
+    .info-panel {
+      background: linear-gradient(110deg, #eaf9ef, #ffffff);
+      border-radius: 48px;
+      padding: 32px 28px;
+      margin: 40px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      border: 1px solid #cdebe0;
+    }
+
+    .info-text h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .trust-badge {
+      display: flex;
+      gap: 28px;
+      font-weight: 600;
+    }
+
+    /* steps */
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin: 50px 0;
+      justify-content: center;
+    }
+
+    .step {
+      background: white;
+      border-radius: 32px;
+      padding: 28px 18px;
+      flex: 1;
+      min-width: 190px;
+      text-align: center;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+      border: 1px solid #e2f0ea;
+    }
+
+    footer {
+      background: #0b1b13;
+      color: #aac7b5;
+      text-align: center;
+      padding: 32px 0;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 700px) {
+      .rewards-grid { gap: 20px; }
+      .reward-card { width: 240px; padding: 22px; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="container nav-flex">
+    <div class="logo">
+      <div class="logo-icon">R$</div>
+      <div class="logo-text">RewardZinga</div>
+    </div>
+    <div class="badge-date">⚡ Limited Drop • OkWow Exclusive ⚡</div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="hero">
+      <h1>Claim Your Instant Cash Reward</h1>
+      <p>Select your bonus below — official OkWow & RewardZinga promotions. Verified members get instant access.</p>
+    </div>
+
+    <!-- 4 CTA buttons with custom links -->
+    <div class="rewards-grid">
+      <!-- 1st button: OkWow - CashApp $650  (link: https://www.af9m8trk.com/TDR116K9/3AF122KW/?s1=ma) -->
+      <div class="reward-card" data-url="https://www.af9m8trk.com/TDR116K9/3AF122KW/?s1=ma" data-offer="OkWow - CashApp $650">
+        <div class="reward-amount">$650</div>
+        <div class="reward-name">🔥 OkWow - CashApp</div>
+        <div class="flash">+ instant boost</div>
+        <button class="btn-claim">Claim $650 →</button>
+      </div>
+
+      <!-- 2nd button: OkWow - CashApp $850 (link: https://www.af9m8trk.com/TDR116K9/5JY122KX/?s1=lopa) -->
+      <div class="reward-card" data-url="https://www.af9m8trk.com/TDR116K9/5JY122KX/?s1=lopa" data-offer="OkWow - CashApp $850">
+        <div class="reward-amount">$850</div>
+        <div class="reward-name">⚡ OkWow - CashApp</div>
+        <div class="flash">instant deposit</div>
+        <button class="btn-claim">Claim $850 →</button>
+      </div>
+
+      <!-- 3rd button: OkWow - Walmart $1,000 (link: https://www.af9m8trk.com/TDR116K9/T6M12294/?s1=lopa) -->
+      <div class="reward-card" data-url="https://www.af9m8trk.com/TDR116K9/T6M12294/?s1=lopa" data-offer="OkWow - Walmart $1,000">
+        <div class="reward-amount">$1,000</div>
+        <div class="reward-name">🛒 OkWow - Walmart</div>
+        <div class="flash">eGift card</div>
+        <button class="btn-claim">Claim $1,000 →</button>
+      </div>
+
+      <!-- 4th button: RewardZinga - CashApp $1,000 (link: https://www.af9m8trk.com/TDR116K9/9PC123FX/?s1=ma) -->
+      <div class="reward-card" data-url="https://www.af9m8trk.com/TDR116K9/9PC123FX/?s1=ma" data-offer="RewardZinga - CashApp $1,000">
+        <div class="reward-amount">$1,000</div>
+        <div class="reward-name">🏆 RewardZinga - CashApp</div>
+        <div class="flash">top tier bonus</div>
+        <button class="btn-claim">Claim $1,000 →</button>
+      </div>
+    </div>
+
+    <!-- trust panel (decorative) -->
+    <div class="info-panel">
+      <div class="info-text">
+        <h3>✔️ Trusted by 200k+ members</h3>
+        <p>OkWow & RewardZinga rewards are verified. No fees, secure redirect to official offer.</p>
+      </div>
+      <div class="trust-badge">
+        <span>⭐ 4.92/5 (21k reviews)</span>
+        <span>🔒 SSL encrypted links</span>
+      </div>
+    </div>
+
+    <!-- how it works steps -->
+    <h2 style="text-align: center; margin-top: 40px;">🚀 How to get your reward in 2 steps</h2>
+    <div class="steps">
+      <div class="step"><span style="font-size: 2rem;">1️⃣</span><h3>Select Your Bonus</h3><p>Click on any reward card above (OkWow $650, $850, Walmart $1k or RewardZinga $1k)</p></div>
+      <div class="step"><span style="font-size: 2rem;">2️⃣</span><h3>Complete quick verification</h3><p>You'll be redirected to the official offer page. Follow instructions to claim instantly.</p></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 RewardZinga | Independent promotional hub. Cash App and Walmart are trademarks of their respective owners.</p>
+    <p style="margin-top: 10px;">🎁 Official partner offers: OkWow & RewardZinga rewards. Redirection to third-party offer walls.</p>
+  </div>
+</footer>
+
+<script>
+  // attaching link redirection to each card and button
+  // each .reward-card has data-url attribute with corresponding tracking link
+  const cards = document.querySelectorAll('.reward-card');
+
+  function redirectToOffer(url, offerName) {
+    // optional: simple console log for debugging
+    console.log(`Redirecting to ${offerName} : ${url}`);
+    window.location.href = url;
+  }
+
+  cards.forEach(card => {
+    const targetUrl = card.getAttribute('data-url');
+    const offerText = card.getAttribute('data-offer') || 'reward';
+    const button = card.querySelector('.btn-claim');
+
+    // click on entire card (except if inner elements prevent, but we handle)
+    card.addEventListener('click', (e) => {
+      // avoid double trigger if button was clicked specifically
+      if (button && (e.target === button || button.contains(e.target))) {
+        // button click will also trigger, but we prevent duplicate using condition
+        // we'll handle separately but also redirect once
+        e.stopPropagation();
+        redirectToOffer(targetUrl, offerText);
+      } else {
+        redirectToOffer(targetUrl, offerText);
+      }
+    });
+
+    // button click also redirect (ensures)
+    if (button) {
+      button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        redirectToOffer(targetUrl, offerText);
+      });
+    }
+  });
+
+  // small hover effect for user trust - already in css
+  console.log("4 CTA active with custom affiliate links: OkWow $650, OkWow $850, OkWow Walmart $1k, RewardZinga $1k");
+</script>
+</body>
+</html>
